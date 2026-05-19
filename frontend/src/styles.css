@@ -1,0 +1,136 @@
+:root, body {
+    --primary-color: #3a0ca3;
+    --primary-color-text: #ffffff;
+    --primary-400: #4c11d6;
+    --primary-500: #3a0ca3;
+    --primary-600: #2d0980;
+    --primary-700: #1f065a;
+    --primary-color-hover: #2d0980;
+    --surface-ground: #f4f6f8;
+    --surface-card: #ffffff;
+    --text-color: #1f2937;
+    --text-color-secondary: #6b7280;
+    --border-radius-xl: 1rem;
+    --border-color: #e5e7eb;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--surface-ground);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.p-card {
+    border-radius: var(--border-radius-xl) !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
+    border: 1px solid var(--border-color) !important;
+    background: var(--surface-card) !important;
+}
+
+.p-card .p-card-header {
+    border-top-left-radius: var(--border-radius-xl) !important;
+    border-top-right-radius: var(--border-radius-xl) !important;
+}
+
+.p-card .p-card-body {
+    padding: 2rem !important;
+}
+
+.p-button {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    border-radius: 0.5rem !important;
+    padding: 0.8rem 1.5rem !important;
+    font-weight: 600 !important;
+    color: #ffffff !important;
+    transition: all 0.2s ease-in-out;
+}
+
+.p-button:hover {
+    background-color: var(--primary-color-hover) !important;
+    border-color: var(--primary-color-hover) !important;
+    box-shadow: 0 4px 12px rgba(58, 12, 163, 0.25) !important;
+}
+
+.p-button.p-button-secondary {
+    background-color: transparent !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.p-button.p-button-secondary:hover {
+    background-color: var(--surface-ground) !important;
+    box-shadow: none !important;
+}
+
+.p-inputtext, .p-inputnumber-input, .p-inputmask {
+    border-radius: 0.5rem !important;
+    border: 1px solid var(--border-color) !important;
+    padding: 0.75rem 1rem !important;
+    background: var(--surface-card) !important;
+    color: var(--text-color) !important;
+    width: 100% !important;
+    font-family: 'Outfit', sans-serif !important;
+    box-shadow: none !important;
+}
+
+.p-inputnumber {
+    width: 100% !important;
+}
+
+.p-inputtext:focus {
+    box-shadow: 0 0 0 2px rgba(58, 12, 163, 0.15) !important;
+    border-color: var(--primary-color) !important;
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Dark mode */
+.dark-mode {
+    --surface-ground: #111827;
+    --surface-card: #1f2937;
+    --text-color: #f9fafb;
+    --text-color-secondary: #9ca3af;
+    --border-color: #374151;
+}
+
+.dark-mode .p-card, .dark-mode .p-menubar {
+    background: var(--surface-card) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-color) !important;
+}
+
+.dark-mode .p-inputtext, .dark-mode .p-inputnumber-input, .dark-mode .p-inputmask {
+    background: #111827 !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-color) !important;
+}
+
+.dark-mode .p-button.p-button-secondary {
+    color: var(--text-color) !important;
+    border-color: var(--border-color) !important;
+}
+
+.dark-mode .p-button.p-button-secondary:hover {
+    background-color: #374151 !important;
+}

@@ -1,0 +1,46 @@
+# Compiled output
+**/target/
+**/bin/
+**/dist/
+**/.angular/
+**/node_modules/
+*.class
+*.jar
+*.war
+*.ear
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+*.iml
+
+# Sensitive configuration files (Actual credentials)
+**/src/main/resources/application.properties
+**/src/environments/environment.ts
+**/src/environments/environment.prod.ts
+docker-compose.yml
+.env
+.env.*
+
+# Logs and temporary files
+*.log
+*.txt
+!README.md
+!GEMINI.md
+!MEMORY.md
+!deploy.sh
+ms-orch-logs*
+ms-risks-logs*
+orchestrator_logs*
+build_error*
+mvn_error*
+
+# Nginx
+nginx/logs/
+*.pid
+
+# Keep templates
+!*.template

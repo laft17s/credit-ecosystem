@@ -1,0 +1,43 @@
+.font-monospace {
+    font-family: 'Courier New', Courier, monospace;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    body {
+        background: white !important;
+    }
+
+    .print-container {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .p-card {
+        box-shadow: none !important;
+        border: 1px solid #dee2e6 !important;
+    }
+
+    .bg-primary {
+        background-color: #3B82F6 !important; /* Blue-500 fallback for print */
+        -webkit-print-color-adjust: exact;
+    }
+
+    .text-white {
+        color: white !important;
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

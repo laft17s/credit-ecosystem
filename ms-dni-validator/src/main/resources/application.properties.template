@@ -1,0 +1,13 @@
+# Database configuration - DNI
+quarkus.datasource.db-kind=postgresql
+quarkus.datasource.username=YOUR_DATABASE_USERNAME
+quarkus.datasource.password=YOUR_DATABASE_PASSWORD
+quarkus.datasource.jdbc.url=jdbc:postgresql://localhost:5435/db_dni
+quarkus.hibernate-orm.database.generation=update
+quarkus.hibernate-orm.packages=com.laft.credit.dni.domain
+
+# gRPC Server Port
+quarkus.grpc.server.port=9000
+
+# Server Port (REST)
+quarkus.http.port=8080

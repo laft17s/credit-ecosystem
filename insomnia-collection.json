@@ -1,0 +1,126 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2024-05-19T10:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v8.6.0",
+  "resources": [
+    {
+      "_id": "req_1",
+      "parentId": "wrk_1",
+      "modified": 1716112800000,
+      "created": 1715710000000,
+      "url": "http://localhost:8080/v1/credit-evaluations",
+      "name": "Evaluate Credit (gRPC Mode)",
+      "description": "Evaluates credit using gRPC for internal microservice communication.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"cedula\": \"0912345678\",\n  \"montoSolicitado\": 5000,\n  \"tiempoEnAnios\": 5,\n  \"salario\": 1500,\n  \"communicationMode\": \"GRPC\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1715710000000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_2",
+      "parentId": "wrk_1",
+      "modified": 1716112800000,
+      "created": 1715710000000,
+      "url": "http://localhost:8080/v1/credit-evaluations",
+      "name": "Evaluate Credit (REST Mode)",
+      "description": "Evaluates credit using REST for internal microservice communication.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"cedula\": \"0912345678\",\n  \"montoSolicitado\": 5000,\n  \"tiempoEnAnios\": 5,\n  \"salario\": 1500,\n  \"communicationMode\": \"REST\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1715709900000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_3",
+      "parentId": "wrk_1",
+      "modified": 1716112800000,
+      "created": 1716112800000,
+      "url": "http://localhost:8080/v1/credit-evaluations/validate-dni/0912345678",
+      "name": "Validate DNI",
+      "description": "Checks if a DNI is valid and exists in the system.",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1715709800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_4",
+      "parentId": "wrk_1",
+      "modified": 1716112800000,
+      "created": 1716112800000,
+      "url": "http://localhost:8080/v1/credit-evaluations/ping",
+      "name": "Ping Orchestrator",
+      "description": "Health check for the orchestrator service.",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1715709700000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "wrk_1",
+      "parentId": null,
+      "modified": 1715710000000,
+      "created": 1715710000000,
+      "name": "Credit Evaluation Ecosystem",
+      "description": "A microservices ecosystem for credit evaluation using Quarkus, gRPC, and REST.",
+      "scope": "collection",
+      "_type": "workspace"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+export const environment = {
+  production: false,
+  apiUrl: 'http://localhost:8080/v1'
+};
+// Copy this file to environment.ts and update the apiUrl if necessary.

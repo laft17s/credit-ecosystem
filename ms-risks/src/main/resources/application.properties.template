@@ -1,0 +1,37 @@
+# Database configuration - Clients (DEFAULT)
+quarkus.datasource.db-kind=postgresql
+quarkus.datasource.username=YOUR_DB_USER
+quarkus.datasource.password=YOUR_DB_PASSWORD
+quarkus.datasource.jdbc.url=jdbc:postgresql://YOUR_DB_HOST:5432/db_clients
+quarkus.hibernate-orm.database.generation=update
+quarkus.hibernate-orm.packages=com.laft.credit.client.domain
+
+# Database configuration - Credits
+quarkus.datasource.credits.db-kind=postgresql
+quarkus.datasource.credits.username=YOUR_DB_USER
+quarkus.datasource.credits.password=YOUR_DB_PASSWORD
+quarkus.datasource.credits.jdbc.url=jdbc:postgresql://YOUR_DB_HOST:5432/db_credits
+quarkus.hibernate-orm.credits.datasource=credits
+quarkus.hibernate-orm.credits.active=true
+quarkus.hibernate-orm.credits.database.generation=update
+quarkus.hibernate-orm.credits.packages=com.laft.credit.evaluation.domain
+
+# Database configuration - Movements
+quarkus.datasource.movements.db-kind=postgresql
+quarkus.datasource.movements.username=YOUR_DB_USER
+quarkus.datasource.movements.password=YOUR_DB_PASSWORD
+quarkus.datasource.movements.jdbc.url=jdbc:postgresql://YOUR_DB_HOST:5432/db_movements
+quarkus.hibernate-orm.movements.datasource=movements
+quarkus.hibernate-orm.movements.active=true
+quarkus.hibernate-orm.movements.database.generation=update
+quarkus.hibernate-orm.movements.packages=com.laft.credit.movement.domain
+
+# gRPC Client Mapping
+quarkus.grpc.clients.dni.host=${GRPC_GATEWAY_HOST:grpc-gateway}
+quarkus.grpc.clients.dni.port=${GRPC_GATEWAY_PORT:9090}
+
+# gRPC Server Port
+quarkus.grpc.server.port=9000
+
+# Server Port (REST)
+quarkus.http.port=8080

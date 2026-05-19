@@ -1,0 +1,101 @@
+<p-toast></p-toast>
+<div class="flex justify-content-center p-4 animate-fade-in pb-8">
+  <div class="w-full max-w-6xl mt-4">
+    
+    <h1 class="text-center text-5xl font-bold mb-6 mt-0 text-900">{{ lang.translate('TITLE') }}</h1>
+    
+    <div class="grid grid-nogutter surface-card shadow-2 border-round-xl overflow-hidden border-1 border-300">
+      
+      <!-- Left Side: Inputs -->
+      <div class="col-12 md:col-6 p-5 md:p-6 border-bottom-1 md:border-bottom-none md:border-right-1 border-300">
+        
+        <p-messages [(value)]="messages" [enableService]="false" [closable]="true" class="mb-4 block"></p-messages>
+
+        <form [formGroup]="evaluationForm" class="flex flex-column gap-5">
+          
+          <div class="flex flex-column gap-2">
+            <div class="flex align-items-center justify-content-between">
+              <label for="cedula" class="font-bold text-700">{{ lang.translate('DNI_LABEL') }}</label>
+              <div class="flex align-items-center gap-2">
+                <i *ngIf="evaluationForm.get('cedula')?.pending" class="pi pi-spin pi-spinner text-primary"></i>
+                <i *ngIf="evaluationForm.get('cedula')?.valid && evaluationForm.get('cedula')?.value" class="pi pi-check-circle text-green-500 animate-scale-in"></i>
+                <i *ngIf="evaluationForm.get('cedula')?.invalid && evaluationForm.get('cedula')?.dirty" class="pi pi-times-circle text-red-500 animate-scale-in"></i>
+              </div>
+            </div>
+            <p-inputMask inputId="cedula" formControlName="cedula" mask="999999999-9" [unmask]="true" [placeholder]="lang.translate('DNI_PLACEHOLDER')" styleClass="w-full p-inputtext-lg" [style]="{'width':'100%'}"></p-inputMask>
+            <small *ngIf="evaluationForm.get('cedula')?.invalid && evaluationForm.get('cedula')?.dirty" class="p-error block">Cédula inválida según el Registro Civil.</small>
+          </div>
+
+          <div class="flex flex-column gap-2">
+            <label for="montoSolicitado" class="font-bold text-700">{{ lang.translate('AMOUNT_LABEL') }}</label>
+            <p-inputNumber inputId="montoSolicitado" formControlName="montoSolicitado" mode="currency" currency="USD" locale="en-US" styleClass="w-full p-inputtext-lg" [style]="{'width':'100%'}" placeholder="$ 0.00"></p-inputNumber>
+          </div>
+
+          <div class="flex flex-column gap-2">
+            <label for="tiempoEnAnios" class="font-bold text-700">{{ lang.translate('TIME_LABEL') }}</label>
+            <p-inputNumber inputId="tiempoEnAnios" formControlName="tiempoEnAnios" [showButtons]="false" [min]="1" [max]="30" styleClass="w-full p-inputtext-lg" [style]="{'width':'100%'}" suffix=" {{ lang.translate('YEARS') }}"></p-inputNumber>
+          </div>
+
+          <div class="flex flex-column gap-2">
+            <label for="salario" class="font-bold text-700">{{ lang.translate('SALARY_LABEL') }}</label>
+            <p-inputNumber inputId="salario" formControlName="salario" mode="currency" currency="USD" locale="en-US" styleClass="w-full p-inputtext-lg" [style]="{'width':'100%'}" placeholder="$ 0.00"></p-inputNumber>
+          </div>
+
+        </form>
+      </div>
+      
+      <!-- Right Side: Details & Button -->
+      <div class="col-12 md:col-6 p-5 md:p-6 bg-gray-50 flex flex-column justify-content-between dark:bg-gray-800">
+        
+        <div class="flex-grow-1">
+          <h3 class="text-center font-bold text-xl text-700 mb-2 mt-0">Estado de la Solicitud</h3>
+          <div class="text-center text-4xl font-bold mb-3" [ngClass]="{'text-green-600': isApproved(), 'text-orange-600': isRejected(), 'text-400': !isEvaluated()}">
+            {{ isEvaluated() ? lang.translate(lastEvaluation.estado) : '---' }}
+          </div>
+          
+          <div class="text-center text-500 mb-6 text-base px-4 min-h-3rem">
+            {{ isEvaluated() ? lastEvaluation.mensaje : 'Completa los datos en el formulario para simular y evaluar tu crédito.' }}
+          </div>
+
+          <!-- New Details Button for Rejection -->
+          <div *ngIf="isRejected()" class="flex justify-content-center mb-6">
+            <p-button label="Ver Detalles del Rechazo" icon="pi pi-chart-line" [routerLink]="['/details']" styleClass="p-button-outlined p-button-warning"></p-button>
+          </div>
+
+          <div class="flex flex-column gap-4 mb-5 px-3">
+            <div class="flex justify-content-between border-bottom-1 border-300 pb-2">
+              <span class="text-600 font-medium">Monto a solicitar</span>
+              <span class="font-bold text-900">{{ evaluationForm.value.montoSolicitado ? (evaluationForm.value.montoSolicitado | currency) : '---' }}</span>
+            </div>
+            <div class="flex justify-content-between border-bottom-1 border-300 pb-2">
+              <span class="text-600 font-medium">Plazo</span>
+              <span class="font-bold text-900">{{ evaluationForm.value.tiempoEnAnios ? evaluationForm.value.tiempoEnAnios + ' años' : '---' }}</span>
+            </div>
+            <div class="flex justify-content-between border-bottom-1 border-300 pb-2">
+              <span class="text-600 font-medium">Salario registrado</span>
+              <span class="font-bold text-900">{{ evaluationForm.value.salario ? (evaluationForm.value.salario | currency) : '---' }}</span>
+            </div>
+            <div class="flex justify-content-between pb-2">
+              <span class="text-600 font-medium">Cédula</span>
+              <span class="font-bold text-900">{{ evaluationForm.value.cedula || '---' }}</span>
+            </div>
+          </div>
+          
+          <div class="p-3 surface-200 border-round mb-4 text-sm text-600 flex gap-3 align-items-start mt-auto">
+            <i class="pi pi-info-circle text-primary text-xl mt-1"></i>
+            <span class="line-height-3">Los valores son referenciales y no constituyen una oferta formal de préstamo. La oferta final depende del cumplimiento de condiciones y políticas de capacidad de pago.</span>
+          </div>
+        </div>
+
+        <p-button (onClick)="onSubmit()" [disabled]="evaluationForm.invalid || evaluationForm.pending || loading" styleClass="w-full p-button-lg mt-4">
+            <div class="flex align-items-center justify-content-center gap-2 w-full">
+                <p-progressSpinner *ngIf="loading" styleClass="w-2rem h-2rem" strokeWidth="6" fill="transparent" animationDuration=".5s"></p-progressSpinner>
+                <span *ngIf="!loading" class="text-lg">{{ lang.translate('EVALUATE_BTN') }}</span>
+            </div>
+        </p-button>
+
+      </div>
+
+    </div>
+  </div>
+</div>

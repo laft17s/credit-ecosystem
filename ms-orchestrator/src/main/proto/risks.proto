@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.laft.credit.risks.infrastructure.grpc";
+option java_outer_classname = "RisksProto";
+
+package risks;
+
+service RiskEvaluator {
+    rpc GetRiskScore (RiskRequest) returns (RiskScoreResponse) {}
+    rpc GetDebts (RiskRequest) returns (DebtsResponse) {}
+    rpc EvaluateFullCredit (FullEvaluationRequest) returns (FullEvaluationResponse) {}
+}
+
+message RiskRequest {
+    string cedula = 1;
+    double salario = 2;
+}
+
+message FullEvaluationRequest {
+    string cedula = 1;
+    double montoSolicitado = 2;
+    int32 tiempoEnAnios = 3;
+    double salario = 4;
+    string lang = 5;
+}
+
+message FullEvaluationResponse {
+    string estado = 1;
+    string mensaje = 2;
+}
+
+message RiskScoreResponse {
+    int32 score = 1;
+}
+
+message DebtProto {
+    string description = 1;
+    double monthlyPayment = 2;
+}
+
+message DebtsResponse {
+    repeated DebtProto debts = 1;
+}

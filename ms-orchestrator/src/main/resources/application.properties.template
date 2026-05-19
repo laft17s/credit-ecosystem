@@ -1,0 +1,22 @@
+# Default Communication Strategy
+credit.evaluation.default-mode=GRPC
+
+# gRPC Client Mapping
+quarkus.grpc.clients.risks.host=${GRPC_GATEWAY_HOST:grpc-gateway}
+quarkus.grpc.clients.risks.port=${GRPC_GATEWAY_PORT:9090}
+quarkus.grpc.clients.dni.host=${GRPC_GATEWAY_HOST:grpc-gateway}
+quarkus.grpc.clients.dni.port=${GRPC_GATEWAY_PORT:9090}
+
+# REST Clients
+com.laft.credit.orchestrator.infrastructure.external.rest.DniRestClient/mp-rest/url=http://YOUR_DNI_MS_HOST:8081
+com.laft.credit.orchestrator.infrastructure.external.rest.RiskRestClient/mp-rest/url=http://YOUR_RISK_MS_HOST:8082
+
+# Server Port
+quarkus.http.port=8080
+
+# CORS for frontend
+quarkus.http.cors.enabled=true
+quarkus.http.cors.origins=http://localhost:4200,http://127.0.0.1:4200
+quarkus.http.cors.headers=accept, authorization, content-type, x-requested-with, origin, accept-language
+quarkus.http.cors.methods=GET, OPTIONS, POST, PUT, DELETE
+quarkus.http.cors.access-control-allow-credentials=true

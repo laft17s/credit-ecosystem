@@ -1,0 +1,2 @@
+# com.laft.credit.risks.infrastructure.config.GrpcMapConfigSource
+# Disabled to avoid build errors. Using standard application.properties instead.

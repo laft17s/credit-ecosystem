@@ -1,0 +1,91 @@
+<div class="p-4 md:p-6 max-w-4xl mx-auto animate-fade-in print-container">
+    
+    <div class="flex justify-content-between align-items-center mb-6 no-print">
+        <p-button label="Volver" icon="pi pi-arrow-left" [routerLink]="['/']" [text]="true" severity="secondary"></p-button>
+        <p-button label="Descargar Reporte PDF" icon="pi pi-file-pdf" (onClick)="printReport()" severity="danger"></p-button>
+    </div>
+
+    <p-card *ngIf="evaluation; else noData" styleClass="shadow-4 border-round-xl overflow-hidden p-0">
+        <div class="bg-primary p-4 text-center border-top-1 border-primary">
+            <h2 class="text-white m-0 text-3xl font-bold">Reporte de Evaluación de Crédito</h2>
+        </div>
+
+        <div class="p-4">
+            <div class="grid mb-6">
+                <div class="col-12 md:col-6 p-3">
+                    <p class="text-500 font-bold m-0 mb-1">CÉDULA</p>
+                    <p class="text-xl font-medium m-0">{{ evaluation.cedula }}</p>
+                </div>
+                <div class="col-12 md:col-6 p-3">
+                    <p class="text-500 font-bold m-0 mb-1">ESTADO FINAL</p>
+                    <span [ngClass]="{'bg-green-100 text-green-700': evaluation.estado === 'APROBADO', 'bg-red-100 text-red-700': evaluation.estado === 'RECHAZADO'}" 
+                        class="px-3 py-1 border-round-pill font-bold text-sm">
+                        {{ evaluation.estado }}
+                    </span>
+                </div>
+                <div class="col-12 md:col-6 p-3">
+                    <p class="text-500 font-bold m-0 mb-1">SALARIO MENSUAL</p>
+                    <p class="text-xl font-medium m-0 text-primary">{{ evaluation.salario | currency }}</p>
+                </div>
+                <div class="col-12 md:col-6 p-3">
+                    <p class="text-500 font-bold m-0 mb-1">MONTO SOLICITADO</p>
+                    <p class="text-xl font-medium m-0">{{ evaluation.montoSolicitado | currency }}</p>
+                </div>
+            </div>
+
+            <div class="surface-100 p-4 border-round-lg mb-6">
+                <h3 class="mt-0 mb-3 flex align-items-center gap-2 text-800">
+                    <i class="pi pi-calculator text-primary text-xl"></i>
+                    Transparencia de la Evaluación
+                </h3>
+                <div class="surface-card p-3 border-round border-1 border-300 font-monospace text-sm line-height-3 mb-3">
+                    {{ evaluation.formula || 'Fórmula no disponible' }}
+                </div>
+                <div class="flex flex-column gap-2">
+                    <p class="m-0 text-700">
+                        <strong>Resultado del Score:</strong> {{ evaluation.score !== undefined ? evaluation.score : '---' }}/100 
+                        <span class="text-500 ml-2">(Mínimo requerido: 71)</span>
+                    </p>
+                    <p class="m-0 text-700">
+                        <strong>Deuda Mensual Total:</strong> {{ evaluation.totalDebts | currency }}
+                    </p>
+                </div>
+            </div>
+
+            <h3 class="text-800 mb-3 px-2">Detalle de Deudas (Movimientos Mock)</h3>
+            <p-table [value]="evaluation.debtsDetail || []" styleClass="p-datatable-sm p-datatable-gridlines mb-4">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th>Descripción de la Obligación</th>
+                        <th class="text-right">Cuota Mensual</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-debt>
+                    <tr>
+                        <td>{{ debt.description }}</td>
+                        <td class="text-right font-bold text-red-600">{{ debt.monthlyPayment | currency }}</td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <tr>
+                        <td colspan="2" class="text-center text-500 p-4 italic">No se registran deudas pendientes para este cliente.</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+
+            <div class="mt-8 border-top-1 border-300 pt-4 text-center">
+                <p class="text-500 text-sm m-0 italic">Este reporte es una simulación basada en datos generados aleatoriamente con fines técnicos.</p>
+                <p class="text-600 text-xs mt-2">© 2026 Credit Ecosystem - Microservicio de Riesgos & Orquestador</p>
+            </div>
+        </div>
+    </p-card>
+
+    <ng-template #noData>
+        <div class="text-center p-8 bg-white border-round-xl shadow-2">
+            <i class="pi pi-exclamation-triangle text-6xl text-orange-500 mb-4"></i>
+            <h2 class="text-800">No hay datos de evaluación recientes</h2>
+            <p class="text-600">Por favor, realiza una evaluación en la pantalla principal.</p>
+            <p-button label="Ir a Evaluar" [routerLink]="['/']" severity="primary" styleClass="mt-4"></p-button>
+        </div>
+    </ng-template>
+</div>

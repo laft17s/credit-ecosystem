@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.laft.credit.dni.infrastructure.grpc";
+option java_outer_classname = "DniProto";
+
+package dni;
+
+service DniService {
+    rpc ValidateDni (DniRequest) returns (DniResponse) {}
+}
+
+message DniRequest {
+    string cedula = 1;
+}
+
+message DniResponse {
+    bool isValid = 1;
+    string message = 2;
+}
